@@ -24,3 +24,49 @@ signIn.addEventListener('click', ()=>{
     loginIn.classList.toggle('block')
     loginUp.classList.toggle('none')
 })
+
+// ===== SIGNUP FORM SUBMIT =====
+document.getElementById('login-up').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById('signupUsername').value;
+    const email = document.getElementById('signupEmail').value;
+    const password = document.getElementById('signupPassword').value;
+
+    try {
+        const response = await fetch('http://localhost:5000/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, email, password })
+        });
+        const result = await response.json();
+        alert(result.message);
+    } catch (error) {
+        alert('Signup failed. Please try again.');
+    }
+});
+
+
+document.getElementById('login-in').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const username = document.querySelector('#login-in input[placeholder="Username"]').value;
+  const password = document.querySelector('#login-in input[placeholder="Password"]').value;
+
+  try {
+    const response = await fetch('http://localhost:5000/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    const result = await response.json();
+    if (response.ok) {
+      // Redirect to dashboard.html after successful login
+      window.location.href = 'dashboard.html';
+    } else {
+      alert(result.message);
+    }
+  } catch (error) {
+    alert('Login failed. Please try again.');
+  }
+});
